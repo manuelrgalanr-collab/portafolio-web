@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portafolio web</title>
+<style>
+  :root { --bg:#f6f5f2; --ink:#1c1b19; --muted:#6b6862; --line:#dedbd4; --card:#fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --ink:#f1efea; --muted:#a19d95; --line:#2e2d2a; --card:#1e1d1b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:72px 24px 96px; }
+  h1 { font-size:clamp(32px,5vw,52px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px; }
+  .lead { color:var(--muted); max-width:56ch; margin:0 0 56px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+  .shot { aspect-ratio:4/3; overflow:hidden; border-bottom:1px solid var(--line); background:#ddd; }
+  .shot img { width:100%; display:block; }
+  .body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .tag { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  h2 { margin:0; font-size:22px; letter-spacing:-.01em; }
+  p { margin:0; color:var(--muted); }
+  .links { margin-top:auto; padding-top:16px; display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+  a { color:inherit; }
+  footer { margin-top:64px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Portafolio web</h1>
+  <p class="lead">Copias de archivo de sitios en los que he trabajado como diseñador UX/UI, tal como estaban publicados el 27 de noviembre de 2026.</p>
+  <div class="grid">
+    <article class="card">
+      <div class="shot"><img src="beats-and-tails/capturas/escritorio.png" alt="Home de Beats & Tails"></div>
+      <div class="body">
+        <span class="tag">E-commerce · Shopify</span>
+        <h2>Beats &amp; Tails</h2>
+        <p>Cuidado sin agua para perros y gatos.</p>
+        <div class="links"><a href="beats-and-tails/index.html">Ver copia</a><a href="beats-and-tails/capturas/movil.png">Móvil</a><a href="https://beats-tails.com/en-us">Sitio oficial ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="jmdl/capturas/escritorio.png" alt="Home de Julio Mario De León"></div>
+      <div class="body">
+        <span class="tag">Marca personal · Advisory</span>
+        <h2>Julio Mario De León</h2>
+        <p>Advisory para founders y C-Level en LATAM.</p>
+        <div class="links"><a href="jmdl/index.html">Ver copia</a><a href="jmdl/capturas/movil.png">Móvil</a><a href="https://www.jmdeleon.com/">Sitio oficial ↗</a></div>
+      </div>
+    </article>
+    <article class="card">
+      <div class="shot"><img src="atlas/capturas/escritorio.png" alt="Home de Atlas Transport Logistics"></div>
+      <div class="body">
+        <span class="tag">B2B · Logística</span>
+        <h2>Atlas Transport Logistics</h2>
+        <p>Carga y almacenaje desde Miami.</p>
+        <div class="links"><a href="atlas/index.html">Ver copia</a><a href="atlas/capturas/movil.png">Móvil</a><a href="https://www.atlastls.com/">Sitio oficial ↗</a></div>
+      </div>
+    </article>
+  </div>
+  <footer>Copias de portafolio: no son los sitios oficiales. Scripts de seguimiento y formularios desactivados.</footer>
+</main>
+</body>
+</html>
