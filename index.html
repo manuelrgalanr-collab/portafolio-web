@@ -4,62 +4,231 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Portafolio web</title>
+<title>Portafolio web · Manuel Galán</title>
+<meta name="description" content="Webs en las que he trabajado como diseñador UX/UI: Beats & Tails, Julio Mario De León y Atlas Transport Logistics.">
+<link rel="icon" href="marca/logos/mg-avatar-terracota.svg" type="image/svg+xml">
+<link rel="preload" href="marca/fonts/InstrumentSans-600.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg:#f6f5f2; --ink:#1c1b19; --muted:#6b6862; --line:#dedbd4; --card:#fff; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#151514; --ink:#f1efea; --muted:#a19d95; --line:#2e2d2a; --card:#1e1d1b; } }
+  @font-face { font-family:"Instrument Sans"; src:url("marca/fonts/InstrumentSans-400.woff2") format("woff2"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Instrument Sans"; src:url("marca/fonts/InstrumentSans-500.woff2") format("woff2"); font-weight:500; font-display:swap; }
+  @font-face { font-family:"Instrument Sans"; src:url("marca/fonts/InstrumentSans-600.woff2") format("woff2"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Instrument Sans"; src:url("marca/fonts/InstrumentSans-700.woff2") format("woff2"); font-weight:700; font-display:swap; }
+
+  :root {
+    --surface:#f7f6f2; --surface-raised:#ffffff; --surface-inverse:#0e0f12; --on-inverse:#f7f6f2;
+    --ink:#0e0f12; --ink-muted:#5a5d66; --line:#dad8d2;
+    --acento:#b4472a; --acento-strong:#8e3720; --vino:#7a1f2b; --tinte:#f4e7e1;
+    --acento-inverse:#e07a55;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --surface:#0e0f12; --surface-raised:#17191e; --surface-inverse:#f7f6f2; --on-inverse:#0e0f12;
+      --ink:#f7f6f2; --ink-muted:#9ea1aa; --line:#2a2d34;
+      --acento:#e07a55; --acento-strong:#ee9a7b; --vino:#d9808a; --tinte:#2b1d1a;
+    }
+    :root:not([data-theme="light"]) .logo-claro { display:none; }
+    :root:not([data-theme="light"]) .logo-oscuro { display:block; }
+  }
+
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
-  main { max-width:1120px; margin:0 auto; padding:72px 24px 96px; }
-  h1 { font-size:clamp(32px,5vw,52px); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px; }
-  .lead { color:var(--muted); max-width:56ch; margin:0 0 56px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
-  .shot { aspect-ratio:4/3; overflow:hidden; border-bottom:1px solid var(--line); background:#ddd; }
-  .shot img { width:100%; display:block; }
-  .body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:6px; flex:1; }
-  .tag { font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  h2 { margin:0; font-size:22px; letter-spacing:-.01em; }
-  p { margin:0; color:var(--muted); }
-  .links { margin-top:auto; padding-top:16px; display:flex; gap:16px; flex-wrap:wrap; font-size:14px; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; background:var(--surface); color:var(--ink);
+    font-family:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size:16px; line-height:1.6; font-weight:400;
+    -webkit-font-smoothing:antialiased;
+  }
+  img { display:block; max-width:100%; }
   a { color:inherit; }
-  footer { margin-top:64px; font-size:13px; color:var(--muted); }
+  :focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
+
+  .wrap { max-width:1280px; margin:0 auto; padding-inline:64px; }
+
+  /* Header */
+  header.wrap { padding-top:40px; }
+  .logo { display:inline-block; }
+  .logo img { width:176px; height:auto; }
+  .logo-oscuro { display:none; }
+
+  /* Hero */
+  .hero { padding-block:96px; border-bottom:1px solid var(--line); }
+  .label {
+    font-size:12px; line-height:1.3; font-weight:500; letter-spacing:.32em; text-transform:uppercase;
+    color:var(--ink-muted); margin:0;
+  }
+  .hero .label { color:var(--vino); }
+  h1 {
+    font-size:clamp(44px, 7.2vw, 96px); line-height:.98; font-weight:700; letter-spacing:-.035em;
+    margin:16px 0 0; max-width:14ch;
+  }
+  .dot { color:var(--acento); }
+  .lead {
+    font-size:18px; line-height:1.6; color:var(--ink-muted); max-width:52ch; margin:32px 0 0;
+  }
+
+  /* Proyectos */
+  .proyectos { padding:96px 0 0; }
+  .proyecto {
+    display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:64px; align-items:start;
+    padding:0 0 96px; margin:0 0 96px; border-bottom:1px solid var(--line);
+  }
+  .proyecto:last-child { margin-bottom:0; }
+  .info { position:sticky; top:48px; }
+  h2 { font-size:clamp(30px, 3.6vw, 48px); line-height:1.08; font-weight:600; letter-spacing:-.025em; margin:12px 0 0; }
+  .info p.desc { margin:16px 0 0; max-width:40ch; color:var(--ink-muted); }
+  dl.meta { margin:32px 0 0; display:grid; grid-template-columns:auto 1fr; gap:8px 24px; font-size:13px; line-height:1.45; }
+  dl.meta dt { font-weight:500; letter-spacing:.32em; text-transform:uppercase; font-size:12px; color:var(--ink-muted); }
+  dl.meta dd { margin:0; font-weight:500; }
+  .acciones { margin:32px 0 0; display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; }
+  .btn {
+    display:inline-flex; align-items:center; min-height:44px; padding:12px 24px; border-radius:999px;
+    font-size:15px; font-weight:600; line-height:1; text-decoration:none;
+    border:1.5px solid var(--ink); color:var(--ink); background:transparent;
+    transition:color .15s ease, border-color .15s ease;
+  }
+  .btn:hover { color:var(--vino); border-color:var(--vino); }
+  .enlace { color:var(--vino); text-underline-offset:4px; text-decoration-thickness:1px; font-weight:500; font-size:15px; }
+  .enlace:hover { color:var(--ink); }
+
+  .pantallas { display:grid; grid-template-columns:minmax(0, 1fr) 22%; gap:16px; align-items:end; }
+  .pantallas a { display:block; background:var(--surface-raised); border:1px solid var(--line); transition:border-color .15s ease; }
+  .pantallas a:hover { border-color:var(--ink); }
+  .pantallas img { width:100%; height:auto; }
+  .caption { margin:12px 0 0; font-size:13px; line-height:1.45; font-weight:500; color:var(--ink-muted); }
+
+  /* Cierre */
+  .cierre { margin-top:96px; background:var(--surface-inverse); color:var(--on-inverse); }
+  .cierre .wrap { padding-top:96px; padding-bottom:64px; }
+  .cierre h2 { margin:0; max-width:18ch; }
+  .cierre .dot { color:var(--acento-inverse); }
+  .cierre p { color:inherit; opacity:.72; max-width:56ch; margin:24px 0 0; font-size:15px; }
+  .cierre .enlace { color:inherit; }
+  .pie { margin-top:96px; padding-top:32px; border-top:1px solid rgba(247,246,242,.18); display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .pie img { width:150px; height:auto; }
+  .pie small { font-size:13px; opacity:.72; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .cierre { background:#17191e; color:#f7f6f2; }
+    :root:not([data-theme="light"]) .cierre .dot { color:#e07a55; }
+  }
+
+  @media (max-width: 900px) {
+    .wrap { padding-inline:24px; }
+    header.wrap { padding-top:24px; }
+    .logo img { width:160px; }
+    .hero { padding-block:64px; }
+    .proyectos { padding-top:64px; }
+    .proyecto { grid-template-columns:1fr; gap:32px; padding-bottom:64px; margin-bottom:64px; }
+    .info { position:static; }
+    .cierre { margin-top:64px; }
+    .cierre .wrap { padding-top:64px; padding-bottom:48px; }
+    .pie { margin-top:64px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+
+<header class="wrap">
+  <a class="logo" href="./" aria-label="Manuel Galán, inicio">
+    <img class="logo-claro" src="marca/logos/mg-horizontal.svg" alt="Manuel Galán">
+    <img class="logo-oscuro" src="marca/logos/mg-horizontal-negativo.svg" alt="Manuel Galán">
+  </a>
+</header>
+
 <main>
-  <h1>Portafolio web</h1>
-  <p class="lead">Copias de archivo de sitios en los que he trabajado como diseñador UX/UI, tal como estaban publicados el 27 de noviembre de 2026.</p>
-  <div class="grid">
-    <article class="card">
-      <div class="shot"><img src="beats-and-tails/capturas/escritorio.png" alt="Home de Beats & Tails"></div>
-      <div class="body">
-        <span class="tag">E-commerce · Shopify</span>
+  <section class="hero wrap">
+    <p class="label">Portafolio · Diseño web UX/UI</p>
+    <h1>Webs en las que he trabajado<span class="dot">.</span></h1>
+    <p class="lead">Tres sitios para tres negocios muy distintos: una tienda para mascotas, una marca personal de advisory y una empresa de logística. Aquí están tal como se publicaron, en escritorio y en móvil.</p>
+  </section>
+
+  <section class="proyectos wrap" aria-label="Proyectos">
+
+    <article class="proyecto" id="beats-and-tails">
+      <div class="info">
+        <p class="label">E-commerce</p>
         <h2>Beats &amp; Tails</h2>
-        <p>Cuidado sin agua para perros y gatos.</p>
-        <div class="links"><a href="beats-and-tails/index.html">Ver copia</a><a href="beats-and-tails/capturas/movil.png">Móvil</a><a href="https://beats-tails.com/en-us">Sitio oficial ↗</a></div>
+        <p class="desc">Tienda de cuidado sin agua para perros y gatos, con su campaña de Black Week en portada.</p>
+        <dl class="meta">
+          <dt>Plataforma</dt><dd>Shopify</dd>
+          <dt>Mercado</dt><dd>Estados Unidos</dd>
+          <dt>Copia</dt><dd>27 nov 2026</dd>
+        </dl>
+        <div class="acciones">
+          <a class="btn" href="beats-and-tails/index.html">Ver la home</a>
+          <a class="enlace" href="https://beats-tails.com/en-us" rel="noopener">Sitio oficial ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="pantallas">
+          <a href="beats-and-tails/capturas/escritorio.png" aria-label="Captura completa en escritorio de Beats & Tails"><img src="marca/miniaturas/beats-and-tails-escritorio.jpg" alt="Home de Beats & Tails en escritorio" width="1120" height="700" loading="lazy"></a>
+          <a href="beats-and-tails/capturas/movil.png" aria-label="Captura completa en móvil de Beats & Tails"><img src="marca/miniaturas/beats-and-tails-movil.jpg" alt="Home de Beats & Tails en móvil" width="269" height="560" loading="lazy"></a>
+        </div>
+        <p class="caption">Escritorio 1440 px y móvil 390 px. Toca una pantalla para verla completa.</p>
       </div>
     </article>
-    <article class="card">
-      <div class="shot"><img src="jmdl/capturas/escritorio.png" alt="Home de Julio Mario De León"></div>
-      <div class="body">
-        <span class="tag">Marca personal · Advisory</span>
+
+    <article class="proyecto" id="jmdl">
+      <div class="info">
+        <p class="label">Marca personal</p>
         <h2>Julio Mario De León</h2>
-        <p>Advisory para founders y C-Level en LATAM.</p>
-        <div class="links"><a href="jmdl/index.html">Ver copia</a><a href="jmdl/capturas/movil.png">Móvil</a><a href="https://www.jmdeleon.com/">Sitio oficial ↗</a></div>
+        <p class="desc">Advisory para founders y C-Level en LATAM, con sus programas RocketGrowth System y Strategic Advisory.</p>
+        <dl class="meta">
+          <dt>Plataforma</dt><dd>HTML</dd>
+          <dt>Mercado</dt><dd>LATAM</dd>
+          <dt>Copia</dt><dd>27 nov 2026</dd>
+        </dl>
+        <div class="acciones">
+          <a class="btn" href="jmdl/index.html">Ver la home</a>
+          <a class="enlace" href="https://www.jmdeleon.com/" rel="noopener">Sitio oficial ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="pantallas">
+          <a href="jmdl/capturas/escritorio.png" aria-label="Captura completa en escritorio de JMDL"><img src="marca/miniaturas/jmdl-escritorio.jpg" alt="Home de Julio Mario De León en escritorio" width="1120" height="700" loading="lazy"></a>
+          <a href="jmdl/capturas/movil.png" aria-label="Captura completa en móvil de JMDL"><img src="marca/miniaturas/jmdl-movil.jpg" alt="Home de Julio Mario De León en móvil" width="269" height="560" loading="lazy"></a>
+        </div>
+        <p class="caption">Escritorio 1440 px y móvil 390 px. Toca una pantalla para verla completa.</p>
       </div>
     </article>
-    <article class="card">
-      <div class="shot"><img src="atlas/capturas/escritorio.png" alt="Home de Atlas Transport Logistics"></div>
-      <div class="body">
-        <span class="tag">B2B · Logística</span>
+
+    <article class="proyecto" id="atlas">
+      <div class="info">
+        <p class="label">B2B · Logística</p>
         <h2>Atlas Transport Logistics</h2>
-        <p>Carga y almacenaje desde Miami.</p>
-        <div class="links"><a href="atlas/index.html">Ver copia</a><a href="atlas/capturas/movil.png">Móvil</a><a href="https://www.atlastls.com/">Sitio oficial ↗</a></div>
+        <p class="desc">Carga y almacenaje desde un almacén de 130,000 sq ft en Miami, en inglés y español.</p>
+        <dl class="meta">
+          <dt>Plataforma</dt><dd>systeme.io</dd>
+          <dt>Mercado</dt><dd>EE. UU. y las Américas</dd>
+          <dt>Copia</dt><dd>27 nov 2026</dd>
+        </dl>
+        <div class="acciones">
+          <a class="btn" href="atlas/index.html">Ver la home</a>
+          <a class="enlace" href="https://www.atlastls.com/" rel="noopener">Sitio oficial ↗</a>
+        </div>
+      </div>
+      <div>
+        <div class="pantallas">
+          <a href="atlas/capturas/escritorio.png" aria-label="Captura completa en escritorio de Atlas"><img src="marca/miniaturas/atlas-escritorio.jpg" alt="Home de Atlas Transport Logistics en escritorio" width="1120" height="700" loading="lazy"></a>
+          <a href="atlas/capturas/movil.png" aria-label="Captura completa en móvil de Atlas"><img src="marca/miniaturas/atlas-movil.jpg" alt="Home de Atlas Transport Logistics en móvil" width="269" height="560" loading="lazy"></a>
+        </div>
+        <p class="caption">Escritorio 1440 px y móvil 390 px. Toca una pantalla para verla completa.</p>
       </div>
     </article>
-  </div>
-  <footer>Copias de portafolio: no son los sitios oficiales. Scripts de seguimiento y formularios desactivados.</footer>
+
+  </section>
 </main>
+
+<footer class="cierre">
+  <div class="wrap">
+    <h2>Primero entiendo, después diseño<span class="dot">.</span></h2>
+    <p>Estas páginas son copias de archivo, no los sitios oficiales: los formularios y el seguimiento están desactivados. Las marcas, textos e imágenes son de sus dueños.</p>
+    <div class="pie">
+      <img src="marca/logos/mg-horizontal-negativo.svg" alt="Manuel Galán">
+      <small><a class="enlace" href="https://github.com/manuelrgalanr-collab/portafolio-web">Ver el repositorio en GitHub</a></small>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>
